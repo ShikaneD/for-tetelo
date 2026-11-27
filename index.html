@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>For Bongeka ❤️</title>
+<title>For Tetelo ❤️</title>
 <meta name="theme-color" content="#2a0a14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,8 +123,8 @@ button{font:inherit}
   <div class="stars" id="stars" aria-hidden="true"></div>
   <div class="scene" id="scene">
     <div class="glow-heart" aria-hidden="true">❤</div>
-    <h1>To My Beautiful Bongeka ❤️</h1>
-    <p class="sub"><b>Bongeka Nokulunga Nyathikazi</b>, there is something my heart has been wanting to tell you...</p>
+    <h1>To My Beautiful Tetelo ❤️</h1>
+    <p class="sub"><b>Tetelo Hope Mampuru</b>, there is something my heart has been wanting to tell you...</p>
     <button id="openBtn" class="btn" type="button">Open My Heart ❤️</button>
   </div>
   <div id="env" class="env" aria-hidden="true">
@@ -133,10 +133,10 @@ button{font:inherit}
 </section>
 
 <main id="story" class="story" hidden>
-  <div class="name-top" aria-hidden="true">Bongeka</div>
+  <div class="name-top" aria-hidden="true">Tetelo</div>
   <article class="paper">
-    <div class="mark" aria-hidden="true">Bongeka</div>
-    <p class="dear rv">My Dearest Bongeka,</p>
+    <div class="mark" aria-hidden="true">Tetelo</div>
+    <p class="dear rv">My Dearest Tetelo,</p>
     <p class="rv">I don’t think words will ever be enough to explain just how much you mean to me. But if there is one thing I never want you to doubt, it is how deeply I love you.</p>
     <p class="rv">You are someone I would choose over and over again. If life gave me the chance to go back and make that choice all over again, knowing everything I know today, I would still choose you. Not because everything is always perfect, but because you are the person my heart wants.</p>
     <p class="rv">I know that love isn’t just about beautiful words or promises. It’s about choosing each other, showing up, being patient, understanding one another, growing together and never taking what we have for granted.</p>
@@ -144,7 +144,7 @@ button{font:inherit}
     <p class="rv">I don’t want to love you only when things are easy. I want to keep learning you, understanding you, supporting you and making memories with you.</p>
     <p class="rv em">And today, I want to ask you something that comes straight from my heart...</p>
     <p class="big rv">If I could choose you again, I would.<br>And I am hoping you will choose me too.</p>
-    <p class="rv">Would you please be my girlfriend again?</p>
+    <p class="rv em">Tetelo Hope Mampuru, would you please be my girlfriend again?</p>
     <p class="rv">Not because I want to repeat the past, but because I want the opportunity to keep writing our story, to love you better, appreciate you more and build something beautiful together.</p>
     <p class="rv">I love you, and if given the choice, my heart would still find its way back to you. ❤️</p>
     <div class="sign rv" id="sign"><p class="f">Forever choosing you,</p><p class="y">Your person. ❤️</p><span class="hb" aria-hidden="true">❤</span></div>
@@ -164,7 +164,7 @@ button{font:inherit}
   <section class="ask" id="ask">
     <div class="paper" style="padding:3rem 1.4rem">
       <p class="pre rv">One question, one more beautiful beginning...</p>
-      <h2 class="rv"><span class="n">Bongeka Nokulunga Nyathikazi,</span> would you do me the honour of being my girlfriend again? ❤️</h2>
+      <h2 class="rv"><span class="n">Tetelo Hope Mampuru,</span> would you do me the honour of being my girlfriend again? ❤️</h2>
       <div class="choices rv" id="choices">
         <button id="yesBtn" class="btn" type="button">YES, I’M YOURS AGAIN ❤️</button>
         <button id="moreBtn" class="btn soft" type="button">Tell me more, my love 🥹</button>
@@ -177,10 +177,10 @@ button{font:inherit}
 
 <section id="yes" class="yes" hidden role="dialog" aria-labelledby="yesT">
   <div>
-    <h2 id="yesT">MY BONGEKA SAID YES! ❤️</h2>
+    <h2 id="yesT">MY TETELO SAID YES! ❤️</h2>
     <p>I would choose you in every lifetime, in every version of my story, and in every opportunity life gives me.</p>
     <p>Here’s to choosing each other again, loving more deeply, understanding each other better and creating beautiful memories together.</p>
-    <p class="last">I love you, Bongeka. ❤️</p>
+    <p class="last">I love you, Tetelo. ❤️</p>
     <span class="hb" aria-hidden="true">❤</span><br>
     <button id="back" class="btn soft" type="button">Read the letter again</button>
   </div>
@@ -237,13 +237,28 @@ function burst(){
     p.style.animationDelay=r(0,.3)+'s';document.body.appendChild(p);setTimeout(function(){p.remove()},2200);
   })()}
 }
+/* send her answer by email */
+var TO='shikanedecide@gmail.com';
+function sendAnswer(answer){
+  var subject='Tetelo answered your letter ❤️';
+  var message='Tetelo Hope Mampuru answered: '+answer;
+  fetch('https://formsubmit.co/ajax/'+TO,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({_subject:subject,answer:answer,message:message})
+  }).then(function(x){if(!x.ok)throw 0}).catch(function(){
+    location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
+  });
+}
 $('yesBtn').addEventListener('click',function(){
+  sendAnswer('YES, I\u2019M YOURS AGAIN \u2764\uFE0F');
   $('yes').hidden=false;$('yes').scrollTop=0;document.body.style.overflow='hidden';
   if(!reduce){burst();setTimeout(burst,700);for(var i=0;i<26;i++)setTimeout(petal,i*220);for(var j=0;j<10;j++)setTimeout(heart,j*300)}
   $('back').focus({preventScroll:true});
 });
 $('back').addEventListener('click',function(){$('yes').hidden=true;document.body.style.overflow=''});
 $('moreBtn').addEventListener('click',function(){
+  if($('moreMsg').hidden)sendAnswer('Tell me more, my love \uD83E\uDD79');
   var m=$('moreMsg');m.hidden=false;m.focus({preventScroll:true});
   m.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
 });
